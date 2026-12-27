@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遊樂場｜網上預約下單</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="tag">ONLINE BOOKING</p>
+            <h1>遊樂場網上預約</h1>
+            <p class="subtitle">揀好項目同局數，填資料，我就會收到訂單 ✨</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="products">
+            <h2>選擇項目</h2>
+            <div class="card-grid">
+
+                <article class="card">
+                    <div class="card-img claw">
+                        <svg viewBox="0 0 200 160">
+                            <rect x="55" y="20" width="90" height="110" rx="10" fill="#ffffff" opacity="0.9"/>
+                            <rect x="70" y="35" width="60" height="55" rx="6" fill="#bfe9ff"/>
+                            <line x1="100" y1="20" x2="100" y2="55" stroke="#333" stroke-width="3"/>
+                            <path d="M90 55 Q100 70 110 55" fill="none" stroke="#333" stroke-width="3"/>
+                            <circle cx="85" cy="105" r="10" fill="#ff8fab"/>
+                            <circle cx="115" cy="110" r="8" fill="#ffd166"/>
+                            <rect x="75" y="115" width="50" height="10" rx="4" fill="#6c757d"/>
+                        </svg>
+                    </div>
+                    <h3>夾公仔機</h3>
+                    <p class="price">HK$5 / 一局</p>
+                    <label class="qty-label">
+                        局數
+                        <input type="number" class="qty" data-price="5" min="0" value="0">
+                    </label>
+                    <p class="subtotal">小計：HK$<span>0</span></p>
+                </article>
+
+                <article class="card">
+                    <div class="card-img pinball">
+                        <svg viewBox="0 0 200 160">
+                            <rect x="65" y="15" width="70" height="125" rx="12" fill="#ffffff" opacity="0.9"/>
+                            <circle cx="100" cy="55" r="22" fill="#ffd166"/>
+                            <circle cx="82" cy="95" r="7" fill="#ef476f"/>
+                            <circle cx="118" cy="105" r="7" fill="#118ab2"/>
+                            <path d="M80 120 L120 120" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="100" cy="75" r="6" fill="#333"/>
+                        </svg>
+                    </div>
+                    <h3>彈珠機</h3>
+                    <p class="price">5 珠 / 一局</p>
+                    <label class="qty-label">
+                        局數
+                        <input type="number" class="qty" data-price="5" min="0" value="0">
+                    </label>
+                    <p class="subtotal">小計：HK$<span>0</span></p>
+                </article>
+
+                <article class="card">
+                    <div class="card-img gacha">
+                        <svg viewBox="0 0 200 160">
+                            <circle cx="100" cy="70" r="42" fill="#ffffff" opacity="0.9"/>
+                            <path d="M60 70 A40 40 0 0 1 140 70" fill="#ff8fab"/>
+                            <circle cx="100" cy="70" r="10" fill="#ffd166"/>
+                            <rect x="78" y="108" width="44" height="28" rx="6" fill="#6c757d"/>
+                            <circle cx="100" cy="122" r="5" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <h3>扭蛋機</h3>
+                    <p class="price">HK$5 / 一局</p>
+                    <label class="qty-label">
+                        局數
+                        <input type="number" class="qty" data-price="5" min="0" value="0">
+                    </label>
+                    <p class="subtotal">小計：HK$<span>0</span></p>
+                </article>
+
+            </div>
+
+            <div class="total-box">
+                <span>總金額：</span>
+                <strong>HK$<span id="grandTotal">0</span></strong>
+            </div>
+        </section>
+
+        <section class="order-form">
+            <h2>填寫訂單資料</h2>
+
+            <form action="https://formsubmit.co/ngdavyn1113@gmail.com" method="POST" id="orderForm">
+                <input type="hidden" name="_subject" value="新網上訂單｜遊樂場">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <!-- 正式上線後，改成你真正嘅 GitHub Pages 網址 -->
+                <input type="hidden" name="_next" value="https://你的GitHub名.github.io/你的repo名/thankyou.html">
+
+                <div class="field">
+                    <label>客人姓名 *</label>
+                    <input type="text" name="客人姓名" required placeholder="例如：陳小明">
+                </div>
+
+                <div class="field">
+                    <label>電話號碼 *</label>
+                    <input type="tel" name="電話" required placeholder="例如：91234567">
+                </div>
+
+                <div class="field">
+                    <label>電郵</label>
+                    <input type="email" name="客人電郵" placeholder="選填">
+                </div>
+
+                <div class="field">
+                    <label>預計到場日期 / 時間</label>
+                    <input type="text" name="預計到場時間" placeholder="例如：12月28日，下午3點">
+                </div>
+
+                <div class="field">
+                    <label>訂單內容（自動生成）</label>
+                    <textarea name="訂單內容" id="orderSummary" rows="8" readonly></textarea>
+                </div>
+
+                <div class="field">
+                    <label>備註</label>
+                    <textarea name="備註" rows="4" placeholder="有咩想同我講？"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">提交訂單</button>
+                <p class="note">提交後，我會盡快聯絡你確認。</p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 遊樂場｜All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
