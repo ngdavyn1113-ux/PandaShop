@@ -177,7 +177,7 @@
             padding: 16px;
             border: none;
             border-radius: 999px;
-            background: linear-gradient(135deg, #ff6b9d, #ffd166);
+            background: linear-gradient(135deg, #25d366, #128c7e);
             color: white;
             font-size: 20px;
             font-weight: bold;
@@ -191,6 +191,20 @@
         .submit-btn:disabled {
             opacity: 0.7;
             cursor: not-allowed;
+        }
+
+        .next-btn {
+            display: none;
+            width: 100%;
+            margin-top: 15px;
+            padding: 16px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff6b9d, #ffd166);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         .note {
@@ -221,7 +235,7 @@
         <div class="hero-inner">
             <p class="tag">ONLINE BOOKING</p>
             <h1>遊樂場網上預約</h1>
-            <p class="subtitle">揀好項目同數量，填資料，我就會收到訂單 ✨</p>
+            <p class="subtitle">揀好項目同數量，提交後會打開 WhatsApp ✨</p>
         </div>
     </header>
 
@@ -322,11 +336,7 @@
         <section class="order-form">
             <h2>填寫訂單資料</h2>
 
-            <form action="https://formsubmit.co/ajax/ngdavyn1113@gmail.com" method="POST" id="orderForm">
-                <input type="hidden" name="_subject" value="新網上訂單｜遊樂場">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
-
+            <form id="orderForm" onsubmit="return false;">
                 <div class="field">
                     <label>客人姓名 *</label>
                     <input type="text" name="客人姓名" required placeholder="例如：陳小明">
@@ -360,7 +370,12 @@
                 <button type="submit" class="submit-btn" id="submitBtn">
                     提交訂單
                 </button>
-                <p class="note" id="formStatus">提交後，我會盡快聯絡你確認。</p>
+
+                <button type="button" class="next-btn" id="nextBtn">
+                    ✅ 我已經喺 WhatsApp 發送，前往感謝頁
+                </button>
+
+                <p class="note" id="formStatus">提交後會打開 WhatsApp，請記得撳發送。</p>
             </form>
         </section>
     </main>
@@ -375,6 +390,7 @@
         const orderSummary = document.getElementById("orderSummary");
         const form = document.getElementById("orderForm");
         const submitBtn = document.getElementById("submitBtn");
+        const nextBtn = document.getElementById("nextBtn");
         const formStatus = document.getElementById("formStatus");
 
         const names = [
@@ -384,7 +400,7 @@
             "捏捏樂"
         ];
 
-        // ✅ 一定要改成你真正嘅 GitHub Pages 網址
+        const whatsappNumber = "85297638499";
         const thankYouUrl = "https://ngdavyn1113-ux.github.io/PandaShop/thankyou.html";
 
         function calculate() {
@@ -432,8 +448,7 @@
             input.addEventListener("input", calculate);
         });
 
-        form.addEventListener("submit", async function (event) {
-            event.preventDefault();
+        form.addEventListener("submit", function () {
             calculate();
 
             const hasOrder = Array.from(qtyInputs).some(
@@ -445,39 +460,41 @@
                 return;
             }
 
-            submitBtn.disabled = true;
-            submitBtn.textContent = "提交中，請勿關閉…";
-            formStatus.textContent = "正在送出訂單…";
+            const customerName = form.querySelector('[name="客人姓名"]').value.trim();
+            const customerPhone = form.querySelector('[name="電話"]').value.trim();
+            const customerEmail = form.querySelector('[name="客人電郵"]').value.trim() || "冇填";
+            const arrivalTime = form.querySelector('[name="預計到場時間"]').value.trim() || "冇填";
+            const remark = form.querySelector('[name="備註"]').value.trim() || "冇";
 
-            try {
-                const response = await fetch(form.action, {
-                    method: "POST",
-                    body: new FormData(form),
-                    headers: {
-                        Accept: "application/json"
-                    }
-                });
-
-                const result = await response.json().catch(() => ({}));
-
-                if (!response.ok || result.success === false || result.ok === false) {
-                    throw new Error(result.message || "提交失敗");
-                }
-
-                formStatus.textContent = "成功！正在前往感謝頁…";
-                window.location.href = thankYouUrl;
-
-            } catch (error) {
-                console.error(error);
-                submitBtn.disabled = false;
-                submitBtn.textContent = "提交訂單";
-                formStatus.textContent = "提交失敗，請再試一次，或者直接聯絡我。";
-                alert("提交失敗，請檢查網絡後再試。");
+            if (!customerName || !customerPhone) {
+                alert("請填寫姓名同電話！");
+                return;
             }
+
+            const message =
+                "【新網上訂單｜遊樂場】\n\n" +
+                "客人姓名：" + customerName + "\n" +
+                "電話：" + customerPhone + "\n" +
+                "電郵：" + customerEmail + "\n" +
+                "預計到場：" + arrivalTime + "\n\n" +
+                "訂單內容：\n" + orderSummary.value + "\n\n" +
+                "備註：" + remark;
+
+            const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+
+            window.open(url, "_blank");
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "WhatsApp 已打開";
+            nextBtn.style.display = "block";
+            formStatus.textContent = "請喺 WhatsApp 撳發送，發完先撳下面個按鈕 ✅";
+        });
+
+        nextBtn.addEventListener("click", function () {
+            window.location.href = thankYouUrl;
         });
 
         calculate();
     </script>
 </body>
 </html>
-
