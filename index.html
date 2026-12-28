@@ -4,14 +4,224 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>遊樂場｜網上預約下單</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background: #f6f8ff;
+            color: #222;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff6b9d, #ffd166);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .tag {
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .card-img {
+            height: 180px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .card-img svg {
+            width: 85%;
+            height: 85%;
+        }
+
+        .claw {
+            background: linear-gradient(135deg, #bfe9ff, #e0c3fc);
+        }
+
+        .pinball {
+            background: linear-gradient(135deg, #fff1b8, #ffb4a2);
+        }
+
+        .gacha {
+            background: linear-gradient(135deg, #c3fae8, #99f6e4);
+        }
+
+        .squish {
+            background: linear-gradient(135deg, #ffc2d1, #ffe0ac);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #e63946;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .qty-label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .qty-label input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .subtotal {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .total-box {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .total-box strong {
+            color: #e63946;
+        }
+
+        .order-form {
+            margin-top: 60px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff6b9d, #ffd166);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.92;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 12px;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #222;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .order-form {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="hero">
         <div class="hero-inner">
             <p class="tag">ONLINE BOOKING</p>
             <h1>遊樂場網上預約</h1>
-            <p class="subtitle">揀好項目同局數，填資料，我就會收到訂單 ✨</p>
+            <p class="subtitle">揀好項目同數量，填資料，我就會收到訂單 ✨</p>
         </div>
     </header>
 
@@ -80,6 +290,27 @@
                     <p class="subtotal">小計：HK$<span>0</span></p>
                 </article>
 
+                <article class="card">
+                    <div class="card-img squish">
+                        <svg viewBox="0 0 200 160">
+                            <ellipse cx="100" cy="95" rx="48" ry="38" fill="#ffb3c6"/>
+                            <circle cx="82" cy="82" r="6" fill="#333"/>
+                            <circle cx="118" cy="82" r="6" fill="#333"/>
+                            <path d="M88 100 Q100 110 112 100" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+                            <ellipse cx="70" cy="100" rx="10" ry="6" fill="#ff8fab" opacity="0.6"/>
+                            <ellipse cx="130" cy="100" rx="10" ry="6" fill="#ff8fab" opacity="0.6"/>
+                            <path d="M70 65 Q100 45 130 65" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <h3>捏捏樂</h3>
+                    <p class="price">HK$15 / 一個</p>
+                    <label class="qty-label">
+                        數量
+                        <input type="number" class="qty" data-price="15" min="0" value="0">
+                    </label>
+                    <p class="subtotal">小計：HK$<span>0</span></p>
+                </article>
+
             </div>
 
             <div class="total-box">
@@ -91,12 +322,10 @@
         <section class="order-form">
             <h2>填寫訂單資料</h2>
 
-            <form action="https://formsubmit.co/ngdavyn1113@gmail.com" method="POST" id="orderForm">
+            <form action="https://formsubmit.co/ajax/ngdavyn1113@gmail.com" method="POST" id="orderForm">
                 <input type="hidden" name="_subject" value="新網上訂單｜遊樂場">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
-                <!-- 正式上線後，改成你真正嘅 GitHub Pages 網址 -->
-                <input type="hidden" name="_next" value="https://ngdavyn1113-ux.github.io/PandaShop/thankyou.html">
 
                 <div class="field">
                     <label>客人姓名 *</label>
@@ -128,8 +357,10 @@
                     <textarea name="備註" rows="4" placeholder="有咩想同我講？"></textarea>
                 </div>
 
-                <button type="submit" class="submit-btn">提交訂單</button>
-                <p class="note">提交後，我會盡快聯絡你確認。</p>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    提交訂單
+                </button>
+                <p class="note" id="formStatus">提交後，我會盡快聯絡你確認。</p>
             </form>
         </section>
     </main>
@@ -138,7 +369,115 @@
         <p>© 2026 遊樂場｜All Rights Reserved</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        const qtyInputs = document.querySelectorAll(".qty");
+        const grandTotalEl = document.getElementById("grandTotal");
+        const orderSummary = document.getElementById("orderSummary");
+        const form = document.getElementById("orderForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const formStatus = document.getElementById("formStatus");
+
+        const names = [
+            "夾公仔機",
+            "彈珠機",
+            "扭蛋機",
+            "捏捏樂"
+        ];
+
+        // ✅ 一定要改成你真正嘅 GitHub Pages 網址
+        const thankYouUrl = "https://ngdavyn.github.io/game-booking/thankyou.html";
+
+        function calculate() {
+            let grandTotal = 0;
+            const lines = [];
+
+            qtyInputs.forEach((input, index) => {
+                let qty = parseInt(input.value) || 0;
+
+                if (qty < 0) {
+                    qty = 0;
+                    input.value = 0;
+                }
+
+                const price = parseInt(input.dataset.price);
+                const subtotal = qty * price;
+                grandTotal += subtotal;
+
+                const card = input.closest(".card");
+                card.querySelector(".subtotal span").textContent = subtotal;
+
+                if (qty > 0) {
+                    if (names[index] === "彈珠機") {
+                        lines.push(`${names[index]}：${qty} 局（${qty} 珠），小計：HK$${subtotal}`);
+                    } else if (names[index] === "捏捏樂") {
+                        lines.push(`${names[index]}：${qty} 個，小計：HK$${subtotal}`);
+                    } else {
+                        lines.push(`${names[index]}：${qty} 局，小計：HK$${subtotal}`);
+                    }
+                }
+            });
+
+            grandTotalEl.textContent = grandTotal;
+
+            if (lines.length === 0) {
+                orderSummary.value = "暫時未選擇任何項目";
+            } else {
+                orderSummary.value = lines.join("\n") + `\n\n總金額：HK$${grandTotal}`;
+            }
+
+            return grandTotal;
+        }
+
+        qtyInputs.forEach(input => {
+            input.addEventListener("input", calculate);
+        });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            calculate();
+
+            const hasOrder = Array.from(qtyInputs).some(
+                input => (parseInt(input.value) || 0) > 0
+            );
+
+            if (!hasOrder) {
+                alert("請至少選擇一個項目！");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "提交中，請勿關閉…";
+            formStatus.textContent = "正在送出訂單…";
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok || result.success === false || result.ok === false) {
+                    throw new Error(result.message || "提交失敗");
+                }
+
+                formStatus.textContent = "成功！正在前往感謝頁…";
+                window.location.href = thankYouUrl;
+
+            } catch (error) {
+                console.error(error);
+                submitBtn.disabled = false;
+                submitBtn.textContent = "提交訂單";
+                formStatus.textContent = "提交失敗，請再試一次，或者直接聯絡我。";
+                alert("提交失敗，請檢查網絡後再試。");
+            }
+        });
+
+        calculate();
+    </script>
 </body>
 </html>
 
